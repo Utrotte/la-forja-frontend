@@ -1,0 +1,7 @@
+{
+  "name": "la-forja-frontend",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
