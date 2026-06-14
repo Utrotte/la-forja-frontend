@@ -54,18 +54,40 @@
           <ion-input
             label="Contraseña"
             labelPlacement="floating"
-            type="password"
+            [type]="mostrarPassword ? 'text' : 'password'"
             [(ngModel)]="password">
           </ion-input>
+
+          <ion-button
+            slot="end"
+            fill="clear"
+            type="button"
+            class="boton-ojo"
+            (click)="alternarPassword()">
+            <ion-icon
+              [name]="mostrarPassword ? 'eye-off-outline' : 'eye-outline'">
+            </ion-icon>
+          </ion-button>
         </ion-item>
 
         <ion-item class="campo">
           <ion-input
             label="Confirmar contraseña"
             labelPlacement="floating"
-            type="password"
+            [type]="mostrarConfirmarPassword ? 'text' : 'password'"
             [(ngModel)]="confirmarPassword">
           </ion-input>
+
+          <ion-button
+            slot="end"
+            fill="clear"
+            type="button"
+            class="boton-ojo"
+            (click)="alternarConfirmarPassword()">
+            <ion-icon
+              [name]="mostrarConfirmarPassword ? 'eye-off-outline' : 'eye-outline'">
+            </ion-icon>
+          </ion-button>
         </ion-item>
 
         <div class="ayuda-password">

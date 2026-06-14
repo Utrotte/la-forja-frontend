@@ -91,3 +91,26 @@
 .opciones-cronista ion-button {
   margin-top: 8px;
 }
+
+.meta-mensaje {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.estado-envio {
+  font-size: 11px;
+  color: rgba(241, 210, 138, 0.72);
+  font-style: italic;
+}
+
+.estado-envio.error {
+  color: #ff8a80;
+}
+
+.mensaje.mensaje-error .burbuja {
+  opacity: 0.78;
+  border: 1px solid rgba(255, 138, 128, 0.45);
+}

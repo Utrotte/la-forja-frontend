@@ -35,3 +35,48 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* ================================
+   Barra superior estilo La Forja
+================================ */
+
+ion-header ion-toolbar {
+  --background: linear-gradient(
+    180deg,
+    rgba(34, 28, 23, 0.98),
+    rgba(23, 20, 18, 0.98)
+  );
+
+  --min-height: calc(88px + var(--ion-safe-area-top, 0px));
+  --padding-top: var(--ion-safe-area-top, 0px);
+  --padding-start: 18px;
+  --padding-end: 70px;
+
+  border-bottom: 1px solid rgba(216, 162, 74, 0.28);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.42),
+    inset 0 -1px 0 rgba(216, 162, 74, 0.12);
+}
+
+ion-header ion-title {
+  color: #f1d28a;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.85),
+    0 0 8px rgba(216, 162, 74, 0.24);
+}
+
+@media (max-width: 768px) {
+  ion-header ion-toolbar {
+    --min-height: calc(82px + var(--ion-safe-area-top, 0px));
+    --padding-start: 14px;
+    --padding-end: 68px;
+  }
+
+  ion-header ion-title {
+    font-size: 20px;
+  }
+}

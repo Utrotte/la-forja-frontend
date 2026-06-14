@@ -1,6 +1,6 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Perfil</ion-title>
+    <ion-title>{{ perfil?.nick || 'Mi perfil' }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -37,7 +37,9 @@
       </div>
 
       <ion-card-title>{{ perfil.nick }}</ion-card-title>
-      <p class="subtitulo">Código público: {{ perfil.codigo_publico }}</p>
+      <p class="fecha-aventura">
+        Inició su aventura el día: {{ formatearFechaPerfil(perfil?.creado_en) }}
+      </p>
     </ion-card-header>
 
     <ion-card-content>

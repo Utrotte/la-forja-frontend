@@ -10,10 +10,13 @@ import {
   IonCard,
   IonCardContent,
   IonCardHeader,
-  IonCardTitle
+  IonCardTitle,
+  IonIcon
 } from '@ionic/angular/standalone';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../servicios/auth';
+import { addIcons } from 'ionicons';
+import { eyeOutline, eyeOffOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-registro',
@@ -32,7 +35,8 @@ import { AuthService } from '../../servicios/auth';
     IonCard,
     IonCardContent,
     IonCardHeader,
-    IonCardTitle
+    IonCardTitle,
+    IonIcon
   ]
 })
 export class RegistroPage {
@@ -43,6 +47,9 @@ export class RegistroPage {
   password = '';
   confirmarPassword = '';
 
+  mostrarPassword = false;
+  mostrarConfirmarPassword = false;
+
   cargando = false;
   error = '';
   mensaje = '';
@@ -50,7 +57,20 @@ export class RegistroPage {
   constructor(
     private authService: AuthService,
     private router: Router
-  ) {}
+  ) {
+    addIcons({
+      eyeOutline,
+      eyeOffOutline
+    });
+  }
+
+  alternarPassword() {
+    this.mostrarPassword = !this.mostrarPassword;
+  }
+
+  alternarConfirmarPassword() {
+    this.mostrarConfirmarPassword = !this.mostrarConfirmarPassword;
+  }
 
   async registrarse() {
     this.error = '';
@@ -89,10 +109,6 @@ export class RegistroPage {
         this.password
       );
 
-      /*
-        Supabase puede dejar la sesión iniciada automáticamente después del registro.
-        Cerramos sesión para obligar al usuario a iniciar sesión manualmente.
-      */
       await this.authService.cerrarSesion();
 
       this.mensaje = 'Cuenta creada correctamente. Ahora inicia sesión con tus credenciales.';

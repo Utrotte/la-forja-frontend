@@ -23,11 +23,27 @@
       class="mensaje"
       *ngFor="let mensaje of mensajes"
       [class.mio]="mensaje.es_mio"
-      [class.ajeno]="!mensaje.es_mio">
+      [class.ajeno]="!mensaje.es_mio"
+      [class.mensaje-error]="mensaje.estado_envio === 'error'">
 
       <div class="burbuja">
         <p>{{ mensaje.contenido }}</p>
-        <span>{{ formatearHora(mensaje.creado_en) }}</span>
+
+        <div class="meta-mensaje">
+          <span>{{ formatearHora(mensaje.creado_en) }}</span>
+
+          <span
+            class="estado-envio"
+            *ngIf="mensaje.es_mio && mensaje.estado_envio === 'enviando'">
+            Enviando...
+          </span>
+
+          <span
+            class="estado-envio error"
+            *ngIf="mensaje.es_mio && mensaje.estado_envio === 'error'">
+            No enviado
+          </span>
+        </div>
       </div>
     </div>
 
@@ -41,6 +57,7 @@
   <div class="barra-envio">
     <ion-item class="campo-mensaje">
       <ion-input
+        #inputMensaje
         placeholder="Escribe un mensaje..."
         [(ngModel)]="nuevoMensaje"
         (keyup.enter)="enviarMensaje()">
@@ -50,7 +67,7 @@
     <ion-button
       class="boton-enviar"
       (click)="enviarMensaje()"
-      [disabled]="enviando || !nuevoMensaje.trim()">
+      [disabled]="!nuevoMensaje.trim()">
       Enviar
     </ion-button>
   </div>

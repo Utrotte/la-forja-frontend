@@ -16,32 +16,54 @@ ion-tab-button ion-icon {
 
 .boton-perfil-superior {
   position: fixed;
-  top: 10px;
-  right: 12px;
+
+  top: calc(var(--ion-safe-area-top, 0px) + 20px);
+  right: 14px;
+
   z-index: 9999;
 
-  width: 44px;
-  height: 44px;
-  --padding-start: 0;
-  --padding-end: 0;
-  --padding-top: 0;
-  --padding-bottom: 0;
+  width: 48px;
+  height: 48px;
 
   --border-radius: 50%;
-  --background: rgba(28, 20, 15, 0.92);
-  --background-hover: rgba(38, 27, 20, 1);
-  --color: #f3c56b;
+  --padding-start: 0;
+  --padding-end: 0;
+  --background: rgba(35, 24, 16, 0.96);
+  --background-hover: rgba(70, 45, 24, 0.98);
+  --background-activated: rgba(95, 59, 28, 0.98);
+  --color: #d8a24a;
 
-  border: 1px solid rgba(243, 197, 107, 0.35);
+  border: 1px solid rgba(216, 162, 74, 0.7);
   border-radius: 50%;
+
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 7px 14px rgba(0, 0, 0, 0.5),
+    0 0 14px rgba(216, 162, 74, 0.28);
+
   overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.boton-perfil-superior:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 8px 16px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(216, 162, 74, 0.42);
 }
 
 .boton-perfil-superior img {
-  width: 44px;
-  height: 44px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   border-radius: 50%;
+  display: block;
+}
+
+.boton-perfil-superior ion-icon {
+  font-size: 25px;
+  color: #d8a24a;
 }
 
 .avatar-sin-imagen {

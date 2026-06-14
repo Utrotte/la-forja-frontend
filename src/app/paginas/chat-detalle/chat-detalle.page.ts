@@ -27,6 +27,7 @@ interface Mensaje {
   tipo_mensaje: string;
   creado_en: string;
   es_mio: boolean;
+  estado_envio?: 'enviando' | 'enviado' | 'error';
 }
 
 @Component({
@@ -53,6 +54,7 @@ interface Mensaje {
 })
 export class ChatDetallePage implements OnInit, OnDestroy {
   @ViewChild(IonContent) contenidoPagina?: IonContent;
+  @ViewChild('inputMensaje') inputMensaje?: IonInput;
 
   conversacionId = '';
   nick = 'Chat';
@@ -62,7 +64,6 @@ export class ChatDetallePage implements OnInit, OnDestroy {
   nuevoMensaje = '';
 
   cargando = true;
-  enviando = false;
   error = '';
 
   private canalMensajes: any = null;
@@ -90,6 +91,15 @@ export class ChatDetallePage implements OnInit, OnDestroy {
     this.desuscribirseAMensajes();
   }
 
+  async ionViewWillEnter() {
+    if (!this.conversacionId) {
+      return;
+    }
+
+    await this.cargarMensajes(false);
+    await this.marcarConversacionComoLeida();
+  }
+
   async cargarMensajes(mostrarCarga = true) {
     this.error = '';
 
@@ -106,11 +116,15 @@ export class ChatDetallePage implements OnInit, OnDestroy {
         }
       );
 
-      this.mensajes = respuesta.mensajes ?? [];
+      this.mensajes = (respuesta.mensajes ?? []).map((mensaje) => ({
+        ...mensaje,
+        estado_envio: 'enviado'
+      }));
 
       setTimeout(() => {
         this.scrollAlFinal();
-      }, 100);
+        this.enfocarCampoMensaje();
+      }, 120);
     } catch (error: any) {
       this.error = error.message ?? 'No se pudieron cargar los mensajes.';
     } finally {
@@ -133,6 +147,8 @@ export class ChatDetallePage implements OnInit, OnDestroy {
           conversacion_id: this.conversacionId
         }
       );
+
+      this.notificarConversacionLeida();
     } catch (error) {
       console.warn('No se pudo marcar la conversación como leída:', error);
     }
@@ -141,14 +157,40 @@ export class ChatDetallePage implements OnInit, OnDestroy {
   async enviarMensaje() {
     const contenido = this.nuevoMensaje.trim();
 
-    if (!contenido || this.enviando) {
+    if (!contenido) {
+      this.enfocarCampoMensaje();
       return;
     }
 
-    try {
-      this.enviando = true;
-      this.error = '';
+    this.error = '';
 
+    const idTemporal = `temp-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+    const mensajeTemporal: Mensaje = {
+      id: idTemporal,
+      conversacion_id: this.conversacionId,
+      emisor_id: this.usuarioActualId,
+      contenido,
+      tipo_mensaje: 'texto',
+      creado_en: new Date().toISOString(),
+      es_mio: true,
+      estado_envio: 'enviando'
+    };
+
+    /*
+      Envío optimista:
+      el mensaje aparece inmediatamente en pantalla,
+      sin esperar la respuesta del backend.
+    */
+    this.agregarMensajeSiNoExiste(mensajeTemporal);
+    this.nuevoMensaje = '';
+
+    setTimeout(() => {
+      this.scrollAlFinal();
+      this.enfocarCampoMensaje();
+    }, 80);
+
+    try {
       const respuesta = await this.apiService.post<{ mensaje: any }>(
         'ms-chat',
         {
@@ -158,28 +200,32 @@ export class ChatDetallePage implements OnInit, OnDestroy {
         }
       );
 
-      const mensajeNuevo: Mensaje = {
+      const mensajeReal: Mensaje = {
         id: respuesta.mensaje.id,
         conversacion_id: respuesta.mensaje.conversacion_id,
         emisor_id: respuesta.mensaje.emisor_id,
         contenido: respuesta.mensaje.contenido,
         tipo_mensaje: respuesta.mensaje.tipo_mensaje,
         creado_en: respuesta.mensaje.creado_en,
-        es_mio: true
+        es_mio: true,
+        estado_envio: 'enviado'
       };
 
-      this.agregarMensajeSiNoExiste(mensajeNuevo);
-      this.nuevoMensaje = '';
+      this.confirmarMensajeTemporal(idTemporal, mensajeReal);
 
       await this.marcarConversacionComoLeida();
 
       setTimeout(() => {
         this.scrollAlFinal();
-      }, 100);
+        this.enfocarCampoMensaje();
+      }, 80);
     } catch (error: any) {
+      this.marcarMensajeConError(idTemporal);
       this.error = error.message ?? 'No se pudo enviar el mensaje.';
-    } finally {
-      this.enviando = false;
+
+      setTimeout(() => {
+        this.enfocarCampoMensaje();
+      }, 80);
     }
   }
 
@@ -206,7 +252,8 @@ export class ChatDetallePage implements OnInit, OnDestroy {
             contenido: nuevo.contenido,
             tipo_mensaje: nuevo.tipo_mensaje,
             creado_en: nuevo.creado_en,
-            es_mio: nuevo.emisor_id === this.usuarioActualId
+            es_mio: nuevo.emisor_id === this.usuarioActualId,
+            estado_envio: 'enviado'
           };
 
           this.agregarMensajeSiNoExiste(mensajeRealtime);
@@ -217,6 +264,7 @@ export class ChatDetallePage implements OnInit, OnDestroy {
 
           setTimeout(() => {
             this.scrollAlFinal();
+            this.enfocarCampoMensaje();
           }, 100);
         }
       )
@@ -240,6 +288,43 @@ export class ChatDetallePage implements OnInit, OnDestroy {
     }
   }
 
+  confirmarMensajeTemporal(idTemporal: string, mensajeReal: Mensaje) {
+    const existeMensajeReal = this.mensajes.some((mensaje) => mensaje.id === mensajeReal.id);
+
+    if (existeMensajeReal) {
+      this.mensajes = this.mensajes.filter((mensaje) => mensaje.id !== idTemporal);
+      return;
+    }
+
+    let reemplazado = false;
+
+    this.mensajes = this.mensajes.map((mensaje) => {
+      if (mensaje.id === idTemporal) {
+        reemplazado = true;
+        return mensajeReal;
+      }
+
+      return mensaje;
+    });
+
+    if (!reemplazado) {
+      this.agregarMensajeSiNoExiste(mensajeReal);
+    }
+  }
+
+  marcarMensajeConError(idTemporal: string) {
+    this.mensajes = this.mensajes.map((mensaje) => {
+      if (mensaje.id === idTemporal) {
+        return {
+          ...mensaje,
+          estado_envio: 'error'
+        };
+      }
+
+      return mensaje;
+    });
+  }
+
   formatearHora(fecha: string): string {
     return new Date(fecha).toLocaleTimeString('es-CL', {
       hour: '2-digit',
@@ -249,5 +334,21 @@ export class ChatDetallePage implements OnInit, OnDestroy {
 
   private scrollAlFinal() {
     this.contenidoPagina?.scrollToBottom(300);
+  }
+
+  private enfocarCampoMensaje() {
+    setTimeout(() => {
+      this.inputMensaje?.setFocus();
+    }, 120);
+  }
+
+  private notificarConversacionLeida() {
+    window.dispatchEvent(
+      new CustomEvent('conversacion-leida', {
+        detail: {
+          conversacion_id: this.conversacionId
+        }
+      })
+    );
   }
 }

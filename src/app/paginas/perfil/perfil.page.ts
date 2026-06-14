@@ -198,4 +198,15 @@ export class PerfilPage implements OnInit {
   obtenerInicial(): string {
     return this.perfil?.nick?.charAt(0).toUpperCase() ?? '?';
   }
+  formatearFechaPerfil(fecha?: string | null): string {
+    if (!fecha) {
+      return 'fecha no disponible';
+    }
+
+    return new Intl.DateTimeFormat('es-CL', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric'
+    }).format(new Date(fecha));
+  }
 }
