@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/personajes"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Ficha de personaje</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="detalle-content ion-padding">
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner></ion-spinner>
+    <p>Cargando ficha...</p>
+  </div>
+
+  <ion-text color="danger" *ngIf="error">
+    <p>{{ error }}</p>
+  </ion-text>
+
+  <ion-card class="tarjeta-ficha" *ngIf="!cargando && personaje">
+    <ion-card-header>
+      <div class="avatar-personaje-grande">
+        <img
+          *ngIf="personaje.imagen_url"
+          [src]="personaje.imagen_url"
+          alt="Imagen del personaje">
+
+        <span *ngIf="!personaje.imagen_url">
+          {{ personaje.nombre.charAt(0).toUpperCase() }}
+        </span>
+      </div>
+
+      <ion-card-title>{{ personaje.nombre }}</ion-card-title>
+      <p class="subtitulo">
+        {{ personaje.raza_especie }} / {{ personaje.clase }}
+      </p>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="dato">
+        <strong>Nivel</strong>
+        <span>{{ personaje.nivel }}</span>
+      </div>
+
+      <div class="bloque-trasfondo">
+        <h2>Trasfondo</h2>
+        <p>{{ personaje.trasfondo || 'Este personaje aún no tiene trasfondo.' }}</p>
+      </div>
+
+      <ion-button
+        expand="block"
+        class="boton-principal"
+        (click)="editarPersonaje()">
+        Editar personaje
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        color="danger"
+        fill="clear"
+        [disabled]="eliminando"
+        (click)="eliminarPersonaje()">
+        {{ eliminando ? 'Eliminando...' : 'Eliminar personaje' }}
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

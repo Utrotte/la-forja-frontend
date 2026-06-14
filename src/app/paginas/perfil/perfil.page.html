@@ -1,0 +1,162 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="perfil-content ion-padding">
+  <div class="encabezado">
+    <h1>Mi perfil</h1>
+    <p>Administra tu identidad pública dentro de La Forja.</p>
+  </div>
+
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner></ion-spinner>
+    <p>Cargando perfil...</p>
+  </div>
+
+  <ion-text color="danger" *ngIf="error && !cargando">
+    <p class="mensaje-error">{{ error }}</p>
+  </ion-text>
+
+  <ion-text color="success" *ngIf="mensaje && !cargando">
+    <p class="mensaje-ok">{{ mensaje }}</p>
+  </ion-text>
+
+  <ion-card class="tarjeta-perfil" *ngIf="!cargando && perfil">
+    <ion-card-header>
+      <div class="avatar-perfil">
+        <img
+          *ngIf="obtenerAvatar()"
+          [src]="obtenerAvatar()!"
+          alt="Avatar del usuario">
+
+        <span *ngIf="!obtenerAvatar()">
+          {{ obtenerInicial() }}
+        </span>
+      </div>
+
+      <ion-card-title>{{ perfil.nick }}</ion-card-title>
+      <p class="subtitulo">Código público: {{ perfil.codigo_publico }}</p>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Vista normal del perfil -->
+      <div *ngIf="!modoEdicion">
+        <div class="datos-bloqueados">
+          <div class="dato">
+            <strong>Nombre</strong>
+            <span>{{ perfil.nombre }}</span>
+          </div>
+
+          <div class="dato">
+            <strong>Apellido</strong>
+            <span>{{ perfil.apellido }}</span>
+          </div>
+
+          <div class="dato">
+            <strong>Correo</strong>
+            <span>{{ perfil.correo }}</span>
+          </div>
+        </div>
+
+        <div class="bloque-descripcion">
+          <h2>Descripción</h2>
+
+          <p *ngIf="perfil.descripcion">
+            {{ perfil.descripcion }}
+          </p>
+
+          <p *ngIf="!perfil.descripcion" class="sin-descripcion">
+            Todavía no has escrito una descripción pública.
+          </p>
+        </div>
+
+        <ion-button
+          expand="block"
+          class="boton-principal"
+          (click)="activarEdicion()">
+          Editar perfil
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          color="danger"
+          fill="clear"
+          class="boton-cerrar"
+          (click)="cerrarSesion()">
+          Cerrar sesión
+        </ion-button>
+      </div>
+
+      <!-- Modo edición -->
+      <div *ngIf="modoEdicion">
+        <p class="nota">
+          Nombre, apellido y correo no se pueden editar desde la app.
+        </p>
+
+        <div class="datos-bloqueados datos-mini">
+          <div class="dato">
+            <strong>Nombre</strong>
+            <span>{{ perfil.nombre }}</span>
+          </div>
+
+          <div class="dato">
+            <strong>Apellido</strong>
+            <span>{{ perfil.apellido }}</span>
+          </div>
+
+          <div class="dato">
+            <strong>Correo</strong>
+            <span>{{ perfil.correo }}</span>
+          </div>
+        </div>
+
+        <ion-item class="campo">
+          <ion-input
+            label="Nick"
+            labelPlacement="floating"
+            type="text"
+            [(ngModel)]="nick">
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="campo">
+          <ion-input
+            label="URL de avatar"
+            labelPlacement="floating"
+            type="text"
+            [(ngModel)]="avatarUrl">
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="campo campo-textarea">
+          <ion-textarea
+            label="Descripción"
+            labelPlacement="floating"
+            autoGrow="true"
+            rows="4"
+            [(ngModel)]="descripcion">
+          </ion-textarea>
+        </ion-item>
+
+        <ion-button
+          expand="block"
+          class="boton-principal"
+          [disabled]="guardando"
+          (click)="guardarPerfil()">
+          {{ guardando ? 'Guardando...' : 'Guardar cambios' }}
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="clear"
+          class="boton-secundario"
+          [disabled]="guardando"
+          (click)="cancelarEdicion()">
+          Cancelar
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

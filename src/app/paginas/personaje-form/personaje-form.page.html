@@ -1,0 +1,97 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/personajes"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>{{ modoEdicion ? 'Editar personaje' : 'Crear personaje' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="form-content ion-padding">
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner></ion-spinner>
+    <p>Cargando personaje...</p>
+  </div>
+
+  <ion-card class="tarjeta-form" *ngIf="!cargando">
+    <ion-card-header>
+      <ion-card-title>
+        {{ modoEdicion ? 'Editar ficha' : 'Nuevo aventurero' }}
+      </ion-card-title>
+      <p class="subtitulo">
+        Completa los datos básicos de tu personaje.
+      </p>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item class="campo">
+        <ion-input
+          label="Nombre"
+          labelPlacement="floating"
+          type="text"
+          [(ngModel)]="nombre">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="campo">
+        <ion-input
+          label="Clase"
+          labelPlacement="floating"
+          type="text"
+          [(ngModel)]="clase">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="campo">
+        <ion-input
+          label="Raza / especie"
+          labelPlacement="floating"
+          type="text"
+          [(ngModel)]="razaEspecie">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="campo">
+        <ion-input
+          label="Nivel"
+          labelPlacement="floating"
+          type="number"
+          min="1"
+          [(ngModel)]="nivel">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="campo">
+        <ion-input
+          label="URL de imagen opcional"
+          labelPlacement="floating"
+          type="text"
+          [(ngModel)]="imagenUrl">
+        </ion-input>
+      </ion-item>
+
+      <ion-item class="campo campo-textarea">
+        <ion-textarea
+          label="Trasfondo"
+          labelPlacement="floating"
+          autoGrow="true"
+          rows="5"
+          [(ngModel)]="trasfondo">
+        </ion-textarea>
+      </ion-item>
+
+      <ion-text color="danger" *ngIf="error">
+        <p class="mensaje-error">{{ error }}</p>
+      </ion-text>
+
+      <ion-button
+        expand="block"
+        class="boton-principal"
+        [disabled]="guardando"
+        (click)="guardarPersonaje()">
+        {{ guardando ? 'Guardando...' : 'Guardar personaje' }}
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

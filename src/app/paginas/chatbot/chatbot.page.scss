@@ -1,0 +1,170 @@
+.chatbot-content {
+  --background: #0d0a07;
+}
+
+.encabezado {
+  margin-bottom: 18px;
+}
+
+.encabezado h1 {
+  color: #f3c56b;
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+
+.encabezado p {
+  color: #bfa47c;
+  margin: 0;
+}
+
+.lista-mensajes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+.mensaje {
+  display: flex;
+  width: 100%;
+}
+
+.mensaje-bot {
+  justify-content: flex-start;
+}
+
+.mensaje-usuario {
+  justify-content: flex-end;
+}
+
+.burbuja {
+  max-width: 78%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  color: #f7ead2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.mensaje-bot .burbuja {
+  background: rgba(28, 20, 15, 0.94);
+  border: 1px solid rgba(243, 197, 107, 0.25);
+  border-bottom-left-radius: 4px;
+}
+
+.mensaje-usuario .burbuja {
+  background: linear-gradient(135deg, #9b3f19, #d88b34);
+  color: #160b05;
+  border-bottom-right-radius: 4px;
+}
+
+.burbuja p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.resultado {
+  max-width: 92%;
+}
+
+.resultado h2 {
+  color: #f3c56b;
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+.resultado .nivel {
+  color: #bfa47c;
+  margin-bottom: 14px;
+}
+
+.resultado h3 {
+  color: #f3c56b;
+  margin: 16px 0 8px;
+  font-size: 18px;
+}
+
+.resultado-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.resultado-grid div {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(243, 197, 107, 0.16);
+}
+
+.resultado-grid strong {
+  display: block;
+  color: #f3c56b;
+  margin-bottom: 4px;
+}
+
+.resultado-grid span {
+  color: #f7ead2;
+}
+
+.acciones-resultado {
+  margin-top: 18px;
+}
+
+.estado {
+  text-align: center;
+  color: #d7b98a;
+  padding: 16px;
+}
+
+.mensaje-error {
+  margin: 8px 0;
+}
+
+.barra-envio {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  background: #1c140f;
+  border-top: 1px solid rgba(243, 197, 107, 0.25);
+}
+
+.campo-mensaje {
+  flex: 1;
+  --background: rgba(255, 255, 255, 0.04);
+  --color: #f7ead2;
+  --border-color: rgba(243, 197, 107, 0.25);
+  border-radius: 12px;
+}
+
+ion-input {
+  --color: #f7ead2;
+  --placeholder-color: #bfa47c;
+}
+
+.boton-enviar,
+.boton-principal {
+  --background: linear-gradient(135deg, #9b3f19, #d88b34);
+  --color: #160b05;
+  --border-radius: 12px;
+  font-weight: 800;
+}
+
+.boton-secundario {
+  --color: #f3c56b;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .burbuja {
+    max-width: 90%;
+  }
+
+  .resultado {
+    max-width: 100%;
+  }
+
+  .resultado-grid {
+    grid-template-columns: 1fr;
+  }
+}

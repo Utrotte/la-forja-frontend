@@ -1,0 +1,38 @@
+<ion-tabs>
+  <ion-button
+    class="boton-perfil-superior"
+    fill="clear"
+    (click)="irAPerfil()">
+
+    <img
+      *ngIf="perfil?.avatar_url"
+      [src]="perfil?.avatar_url"
+      alt="Avatar del usuario">
+
+    <span *ngIf="!perfil?.avatar_url" class="avatar-sin-imagen">
+      <ion-icon name="person-circle-outline"></ion-icon>
+    </span>
+  </ion-button>
+
+  <ion-tab-bar slot="bottom" class="barra-tabs">
+    <ion-tab-button tab="chats" href="/tabs/chats">
+      <ion-icon name="chatbubbles-outline"></ion-icon>
+      <ion-label>Chats</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="buscar" href="/tabs/buscar">
+      <ion-icon name="search-outline"></ion-icon>
+      <ion-label>Buscar</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="chatbot" href="/tabs/chatbot">
+      <ion-icon name="sparkles-outline"></ion-icon>
+      <ion-label>El Cronista</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="personajes" href="/tabs/personajes">
+      <ion-icon name="people-outline"></ion-icon>
+      <ion-label>Personajes</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs>

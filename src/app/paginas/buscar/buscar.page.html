@@ -1,0 +1,77 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Buscar aventureros</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="buscar-content ion-padding">
+  <div class="encabezado">
+    <h1>Buscar usuario</h1>
+    <p>Ingresa el nick de otro aventurero para ver su perfil o iniciar una conversación.</p>
+  </div>
+
+  <ion-card class="tarjeta-busqueda">
+    <ion-card-content>
+      <ion-searchbar
+        class="buscador"
+        placeholder="Buscar por nick..."
+        [(ngModel)]="busqueda"
+        (keyup.enter)="buscarUsuarios()">
+      </ion-searchbar>
+
+      <ion-button
+        expand="block"
+        class="boton-principal"
+        (click)="buscarUsuarios()"
+        [disabled]="cargando">
+        {{ cargando ? 'Buscando...' : 'Buscar' }}
+      </ion-button>
+
+      <div class="estado" *ngIf="cargando">
+        <ion-spinner></ion-spinner>
+        <p>Buscando usuarios...</p>
+      </div>
+
+      <ion-text color="danger" *ngIf="error">
+        <p class="mensaje-error">{{ error }}</p>
+      </ion-text>
+
+      <ion-text color="warning" *ngIf="mensaje">
+        <p class="mensaje-info">{{ mensaje }}</p>
+      </ion-text>
+
+      <div class="lista-resultados" *ngIf="!cargando && resultados.length > 0">
+        <div
+          class="usuario-card"
+          *ngFor="let usuario of resultados"
+          (click)="verPerfilPublico(usuario)">
+
+          <div class="avatar-placeholder">
+            <img
+              *ngIf="usuario.avatar_url"
+              [src]="usuario.avatar_url"
+              alt="Avatar del usuario">
+
+            <span *ngIf="!usuario.avatar_url">
+              {{ obtenerInicial(usuario) }}
+            </span>
+          </div>
+
+          <div class="info-usuario">
+            <h2>{{ usuario.nick }}</h2>
+            <p>{{ usuario.descripcion || 'Sin descripción pública.' }}</p>
+            <small>ID público: {{ usuario.codigo_publico }}</small>
+          </div>
+
+          <ion-button
+            class="boton-hablar"
+            size="small"
+            [disabled]="iniciandoChat"
+            (click)="hablarConUsuario(usuario, $event)">
+            Hablar
+          </ion-button>
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

@@ -1,0 +1,93 @@
+.chat-content {
+  --background: #0d0a07;
+}
+
+.estado,
+.sin-mensajes {
+  text-align: center;
+  color: #d7b98a;
+  padding: 24px;
+}
+
+.lista-mensajes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+
+.mensaje {
+  display: flex;
+  width: 100%;
+}
+
+.mensaje.mio {
+  justify-content: flex-end;
+}
+
+.mensaje.ajeno {
+  justify-content: flex-start;
+}
+
+.burbuja {
+  max-width: 78%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  color: #f7ead2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.mio .burbuja {
+  background: linear-gradient(135deg, #9b3f19, #d88b34);
+  color: #160b05;
+  border-bottom-right-radius: 4px;
+}
+
+.ajeno .burbuja {
+  background: rgba(28, 20, 15, 0.94);
+  border: 1px solid rgba(243, 197, 107, 0.25);
+  border-bottom-left-radius: 4px;
+}
+
+.burbuja p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.burbuja span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  opacity: 0.75;
+  text-align: right;
+}
+
+.barra-envio {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  background: #1c140f;
+  border-top: 1px solid rgba(243, 197, 107, 0.25);
+}
+
+.campo-mensaje {
+  flex: 1;
+  --background: rgba(255, 255, 255, 0.04);
+  --color: #f7ead2;
+  --border-color: rgba(243, 197, 107, 0.25);
+  border-radius: 12px;
+}
+
+.boton-enviar {
+  --background: linear-gradient(135deg, #9b3f19, #d88b34);
+  --color: #160b05;
+  --border-radius: 12px;
+  font-weight: 800;
+}
+.opciones-cronista {
+  min-width: 260px;
+}
+
+.opciones-cronista ion-button {
+  margin-top: 8px;
+}

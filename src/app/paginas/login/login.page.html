@@ -1,0 +1,93 @@
+<ion-content class="login-content">
+  <div class="fondo-oscuro"></div>
+
+  <div class="contenedor-login">
+    <div class="titulo-app">
+      <h1>La Forja</h1>
+      <p>Encuentra aventureros, crea personajes y comienza tu historia.</p>
+    </div>
+
+    <ion-card class="tarjeta-login">
+      <ion-card-header>
+        <ion-card-title>Iniciar sesión</ion-card-title>
+        <p class="subtitulo">Entra a la taberna con tu cuenta</p>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item class="campo">
+          <ion-input
+            label="Correo"
+            labelPlacement="floating"
+            type="email"
+            [(ngModel)]="correo">
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="campo">
+          <ion-input
+            label="Contraseña"
+            labelPlacement="floating"
+            type="password"
+            [(ngModel)]="password">
+          </ion-input>
+        </ion-item>
+
+        <ion-text color="danger" *ngIf="error">
+          <p class="mensaje-error">{{ error }}</p>
+        </ion-text>
+
+        <ion-button
+          *ngIf="error"
+          expand="block"
+          fill="clear"
+          class="boton-recuperar"
+          (click)="mostrarFormularioRecuperacion()">
+          Recuperar contraseña
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          class="boton-principal"
+          (click)="ingresar()"
+          [disabled]="cargando">
+          {{ cargando ? 'Ingresando...' : 'Ingresar' }}
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="clear"
+          class="boton-secundario"
+          routerLink="/registro">
+          Crear cuenta
+        </ion-button>
+
+        <div class="recuperacion-box" *ngIf="mostrarRecuperacion">
+          <p class="texto-recuperacion">
+            Para recuperar tu contraseña ingresa el correo con el que te registraste.
+          </p>
+
+          <ion-item class="campo">
+            <ion-input
+              label="Correo de recuperación"
+              labelPlacement="floating"
+              type="email"
+              [(ngModel)]="correoRecuperacion">
+            </ion-input>
+          </ion-item>
+
+          <ion-button
+            expand="block"
+            class="boton-principal"
+            [disabled]="recuperando"
+            (click)="recuperarPassword()">
+            {{ recuperando ? 'Enviando...' : 'Enviar recuperación' }}
+          </ion-button>
+
+          <ion-text color="success" *ngIf="mensaje">
+            <p class="mensaje-ok">{{ mensaje }}</p>
+          </ion-text>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

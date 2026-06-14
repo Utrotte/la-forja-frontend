@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Chats</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="chats-content ion-padding">
+  <div class="encabezado">
+    <h1>Mensajes</h1>
+    <p>Conversaciones privadas con otros aventureros.</p>
+  </div>
+
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner></ion-spinner>
+    <p>Cargando chats...</p>
+  </div>
+
+  <ion-text color="danger" *ngIf="error && !cargando">
+    <p class="mensaje-error">{{ error }}</p>
+  </ion-text>
+
+  <div class="sin-chats" *ngIf="!cargando && !error && chats.length === 0">
+    <h2>No tienes conversaciones todavía</h2>
+    <p>Busca a otro usuario por su nick para iniciar un chat.</p>
+
+    <ion-button
+      expand="block"
+      class="boton-principal"
+      routerLink="/tabs/buscar">
+      Buscar usuarios
+    </ion-button>
+  </div>
+
+  <div class="lista-chats" *ngIf="!cargando && chats.length > 0">
+<ion-card
+      class="tarjeta-chat"
+      *ngFor="let chat of chats; trackBy: trackByChat"
+      [class.chat-nuevo]="conversacionesAnimadas.has(chat.conversacion_id)"
+      button="true"
+      (click)="abrirChat(chat)">
+      <ion-card-content>
+        <div class="fila-chat">
+          <div class="avatar-chat">
+            <span
+              class="punto-nuevo"
+              *ngIf="tieneMensajeNuevo(chat)">
+            </span>
+
+            <img
+              *ngIf="obtenerAvatar(chat)"
+              [src]="obtenerAvatar(chat)!"
+              alt="Avatar del usuario">
+
+            <span *ngIf="!obtenerAvatar(chat)">
+              {{ obtenerInicial(chat) }}
+            </span>
+          </div>
+
+          <div class="info-chat">
+            <div class="cabecera-chat">
+              <h2>{{ obtenerNick(chat) }}</h2>
+              <span>{{ obtenerFecha(chat) }}</span>
+            </div>
+
+            <p>{{ obtenerUltimoMensaje(chat) }}</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

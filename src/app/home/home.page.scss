@@ -1,27 +1,46 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+.home-content {
+  --background: #0d0a07;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.contenedor-home {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
+.tarjeta-home {
+  width: 100%;
+  max-width: 520px;
+  border: 1px solid rgba(243, 197, 107, 0.35);
+  border-radius: 18px;
+  background: rgba(28, 20, 15, 0.94);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
 }
 
-#container a {
-  text-decoration: none;
+ion-card-title {
+  color: #f3c56b;
+}
+
+h2 {
+  color: #f3c56b;
+  margin-top: 0;
+}
+
+p {
+  color: #f7ead2;
+}
+
+.boton-principal {
+  margin-top: 18px;
+  --background: linear-gradient(135deg, #9b3f19, #d88b34);
+  --color: #160b05;
+  font-weight: 800;
+  --border-radius: 10px;
+}
+
+.boton-secundario {
+  margin-top: 8px;
+  --color: #f3c56b;
+  --border-color: #f3c56b;
 }

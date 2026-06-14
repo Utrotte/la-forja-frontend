@@ -1,0 +1,140 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>El Cronista</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="chatbot-content ion-padding">
+  <div class="encabezado">
+    <h1>El Cronista</h1>
+    <p>El maestro de la mazmorra escucha tus respuestas y forja un destino para tu aventura.</p>
+  </div>
+
+  <div class="lista-mensajes">
+    <div
+      class="mensaje"
+      *ngFor="let mensaje of mensajes"
+      [class.mensaje-bot]="mensaje.autor === 'bot'"
+      [class.mensaje-usuario]="mensaje.autor === 'usuario'">
+
+      <div class="burbuja" *ngIf="mensaje.tipo === 'texto'">
+        <p>{{ mensaje.texto }}</p>
+      </div>
+      
+      <div class="burbuja opciones-cronista" *ngIf="mensaje.tipo === 'opciones' && modo === 'inicio'">
+        <ion-button
+          expand="block"
+          class="boton-principal"
+          (click)="iniciarCreacionPersonaje()">
+          Crear personaje
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="clear"
+          class="boton-secundario"
+          (click)="iniciarConsultaDnd()">
+          Consulta sobre DnD
+        </ion-button>
+      </div>
+
+      <div class="burbuja opciones-cronista" *ngIf="mensaje.tipo === 'opciones_consulta'">
+        <ion-button
+          expand="block"
+          class="boton-principal"
+          (click)="hacerOtraConsulta()">
+          Hacer otra consulta
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="clear"
+          class="boton-secundario"
+          (click)="iniciarCreacionPersonaje()">
+          Crear personaje
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="clear"
+          class="boton-secundario"
+          (click)="volverAlInicio()">
+          Volver al inicio
+        </ion-button>
+      </div>
+
+      <div class="burbuja resultado" *ngIf="mensaje.tipo === 'resultado' && mensaje.recomendacion">
+        <h2>{{ mensaje.recomendacion.nombre_personaje }}</h2>
+        <p class="nivel">Nivel {{ mensaje.recomendacion.nivel || 1 }}</p>
+
+        <div class="resultado-grid">
+          <div>
+            <strong>Clase</strong>
+            <span>{{ mensaje.recomendacion.clase_recomendada }}</span>
+          </div>
+
+          <div>
+            <strong>Raza / especie</strong>
+            <span>{{ mensaje.recomendacion.raza_especie_recomendada }}</span>
+          </div>
+        </div>
+
+        <h3>Motivo</h3>
+        <p>{{ mensaje.recomendacion.motivo }}</p>
+
+        <h3>Trasfondo</h3>
+        <p>{{ mensaje.recomendacion.trasfondo_generado }}</p>
+
+        <div class="acciones-resultado">
+          <ion-button
+            expand="block"
+            class="boton-principal"
+            [disabled]="creando"
+            (click)="crearPersonajeDesdeChatbot()">
+            {{ creando ? 'Creando...' : 'Crear personaje' }}
+          </ion-button>
+
+          <ion-button
+            expand="block"
+            fill="clear"
+            class="boton-secundario"
+            [disabled]="creando"
+            (click)="iniciarConversacion()">
+            Comenzar de nuevo
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+    <div class="estado" *ngIf="generando || consultando">
+      <ion-spinner></ion-spinner>
+      <p>
+        {{ generando ? 'Generando recomendación...' : 'El Cronista está consultando sus tomos...' }}
+      </p>
+    </div>
+
+    <ion-text color="danger" *ngIf="error">
+      <p class="mensaje-error">{{ error }}</p>
+    </ion-text>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <div class="barra-envio">
+    <ion-item class="campo-mensaje">
+      <ion-input
+        [placeholder]="obtenerPlaceholder()"
+        [(ngModel)]="respuestaActual"
+        [disabled]="!puedeEscribir()"
+        (keyup.enter)="enviarRespuesta()">
+      </ion-input>
+    </ion-item>
+
+    <ion-button
+      class="boton-enviar"
+      [disabled]="!respuestaActual.trim() || !puedeEscribir()"
+      (click)="enviarRespuesta()">
+      Enviar
+    </ion-button>
+  </div>
+</ion-footer>

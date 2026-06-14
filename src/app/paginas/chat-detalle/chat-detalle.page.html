@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/chats"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>{{ nick }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="chat-content ion-padding">
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner></ion-spinner>
+    <p>Cargando mensajes...</p>
+  </div>
+
+  <ion-text color="danger" *ngIf="error">
+    <p>{{ error }}</p>
+  </ion-text>
+
+  <div class="lista-mensajes" *ngIf="!cargando">
+    <div
+      class="mensaje"
+      *ngFor="let mensaje of mensajes"
+      [class.mio]="mensaje.es_mio"
+      [class.ajeno]="!mensaje.es_mio">
+
+      <div class="burbuja">
+        <p>{{ mensaje.contenido }}</p>
+        <span>{{ formatearHora(mensaje.creado_en) }}</span>
+      </div>
+    </div>
+
+    <div class="sin-mensajes" *ngIf="mensajes.length === 0">
+      <p>Aún no hay mensajes. Escribe el primero.</p>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <div class="barra-envio">
+    <ion-item class="campo-mensaje">
+      <ion-input
+        placeholder="Escribe un mensaje..."
+        [(ngModel)]="nuevoMensaje"
+        (keyup.enter)="enviarMensaje()">
+      </ion-input>
+    </ion-item>
+
+    <ion-button
+      class="boton-enviar"
+      (click)="enviarMensaje()"
+      [disabled]="enviando || !nuevoMensaje.trim()">
+      Enviar
+    </ion-button>
+  </div>
+</ion-footer>

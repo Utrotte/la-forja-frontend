@@ -1,0 +1,101 @@
+<ion-content class="registro-content">
+  <div class="fondo-oscuro"></div>
+
+  <div class="contenedor-registro">
+    <div class="titulo-app">
+      <h1>Crear cuenta</h1>
+      <p>Forja tu identidad antes de entrar a la taberna.</p>
+    </div>
+
+    <ion-card class="tarjeta-registro">
+      <ion-card-header>
+        <ion-card-title>Registro de aventurero</ion-card-title>
+        <p class="subtitulo">Elige tu nick, será único dentro de La Forja.</p>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item class="campo">
+          <ion-input
+            label="Nombre"
+            labelPlacement="floating"
+            type="text"
+            [(ngModel)]="nombre">
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="campo">
+          <ion-input
+            label="Apellido"
+            labelPlacement="floating"
+            type="text"
+            [(ngModel)]="apellido">
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="campo">
+          <ion-input
+            label="Nick"
+            labelPlacement="floating"
+            type="text"
+            [(ngModel)]="nick">
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="campo">
+          <ion-input
+            label="Correo"
+            labelPlacement="floating"
+            type="email"
+            [(ngModel)]="correo">
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="campo">
+          <ion-input
+            label="Contraseña"
+            labelPlacement="floating"
+            type="password"
+            [(ngModel)]="password">
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="campo">
+          <ion-input
+            label="Confirmar contraseña"
+            labelPlacement="floating"
+            type="password"
+            [(ngModel)]="confirmarPassword">
+          </ion-input>
+        </ion-item>
+
+        <div class="ayuda-password">
+          Mínimo 8 caracteres, con mayúscula, minúscula y número.
+        </div>
+
+        <ion-text color="danger" *ngIf="error">
+          <p class="mensaje-error">{{ error }}</p>
+        </ion-text>
+
+        <ion-text color="success" *ngIf="mensaje">
+          <p class="mensaje-ok">{{ mensaje }}</p>
+        </ion-text>
+
+        <ion-button
+          expand="block"
+          class="boton-principal"
+          (click)="registrarse()"
+          [disabled]="cargando">
+          {{ cargando ? 'Creando cuenta...' : 'Crear cuenta' }}
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="clear"
+          class="boton-secundario"
+          routerLink="/login">
+          Ya tengo cuenta
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

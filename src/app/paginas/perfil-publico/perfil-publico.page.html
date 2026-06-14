@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/buscar"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Perfil público</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="perfil-publico-content ion-padding">
+  <ion-card class="tarjeta-perfil" *ngIf="usuario">
+    <ion-card-header>
+      <div class="avatar-perfil">
+        <img
+          *ngIf="usuario.avatar_url"
+          [src]="usuario.avatar_url"
+          alt="Avatar del usuario">
+
+        <span *ngIf="!usuario.avatar_url">
+          {{ obtenerInicial() }}
+        </span>
+      </div>
+
+      <ion-card-title>{{ usuario.nick }}</ion-card-title>
+      <p class="subtitulo">Código público: {{ usuario.codigo_publico }}</p>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="bloque-descripcion">
+        <h2>Descripción</h2>
+
+        <p *ngIf="usuario.descripcion">
+          {{ usuario.descripcion }}
+        </p>
+
+        <p *ngIf="!usuario.descripcion" class="sin-descripcion">
+          Este aventurero todavía no ha escrito una descripción.
+        </p>
+      </div>
+
+      <ion-button
+        expand="block"
+        class="boton-principal"
+        [disabled]="cargandoChat"
+        (click)="hablarConUsuario()">
+        {{ cargandoChat ? 'Abriendo chat...' : 'Hablar' }}
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <div class="estado-error" *ngIf="error">
+    <ion-text color="danger">
+      <p>{{ error }}</p>
+    </ion-text>
+
+    <ion-button
+      expand="block"
+      class="boton-principal"
+      (click)="volverABuscar()">
+      Volver a buscar
+    </ion-button>
+  </div>
+</ion-content>

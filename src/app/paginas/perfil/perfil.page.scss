@@ -1,0 +1,185 @@
+.perfil-content {
+  --background: #0d0a07;
+}
+
+.encabezado {
+  margin-bottom: 18px;
+}
+
+.encabezado h1 {
+  color: #f3c56b;
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+
+.encabezado p {
+  color: #bfa47c;
+  margin: 0;
+}
+
+.estado {
+  text-align: center;
+  color: #d7b98a;
+  padding: 32px 12px;
+}
+
+.tarjeta-perfil {
+  border: 1px solid rgba(243, 197, 107, 0.35);
+  border-radius: 18px;
+  background: rgba(28, 20, 15, 0.94);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+ion-card-header {
+  text-align: center;
+}
+
+.avatar-perfil {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  background: linear-gradient(135deg, #9b3f19, #d88b34);
+  color: #160b05;
+  font-size: 44px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avatar-perfil img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+ion-card-title {
+  color: #f3c56b;
+  font-size: 28px;
+}
+
+.subtitulo {
+  color: #d7b98a;
+  margin-top: 8px;
+}
+
+.datos-bloqueados {
+  margin-bottom: 18px;
+  border-top: 1px solid rgba(243, 197, 107, 0.16);
+  border-bottom: 1px solid rgba(243, 197, 107, 0.16);
+}
+
+.datos-mini {
+  margin-bottom: 18px;
+}
+
+.dato {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  color: #f7ead2;
+  border-bottom: 1px solid rgba(243, 197, 107, 0.08);
+}
+
+.dato:last-child {
+  border-bottom: none;
+}
+
+.dato span {
+  color: #d7b98a;
+  text-align: right;
+  word-break: break-word;
+}
+
+.bloque-descripcion {
+  margin-top: 14px;
+  padding-top: 10px;
+}
+
+.bloque-descripcion h2 {
+  color: #f3c56b;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.bloque-descripcion p {
+  color: #d7b98a;
+  line-height: 1.55;
+}
+
+.sin-descripcion {
+  color: #8f7a5b;
+  font-style: italic;
+}
+
+.nota {
+  color: #8f7a5b;
+  font-size: 13px;
+  margin: 0 0 14px;
+}
+
+.campo {
+  --background: rgba(255, 255, 255, 0.04);
+  --border-color: rgba(243, 197, 107, 0.25);
+  --highlight-color-focused: #f3c56b;
+  --color: #f7ead2;
+  --padding-start: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.campo-textarea {
+  align-items: flex-start;
+}
+
+ion-input,
+ion-textarea {
+  --color: #f7ead2;
+  --placeholder-color: #bfa47c;
+}
+
+.mensaje-error {
+  background: rgba(255, 80, 80, 0.12);
+  border: 1px solid rgba(255, 80, 80, 0.35);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 0 auto 14px;
+  max-width: 680px;
+}
+
+.mensaje-ok {
+  background: rgba(80, 255, 140, 0.08);
+  border: 1px solid rgba(80, 255, 140, 0.25);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 0 auto 14px;
+  max-width: 680px;
+  color: #7ee787;
+}
+
+.boton-principal {
+  margin-top: 18px;
+  --background: linear-gradient(135deg, #9b3f19, #d88b34);
+  --color: #160b05;
+  font-weight: 800;
+  letter-spacing: 1px;
+  --border-radius: 10px;
+}
+
+.boton-secundario {
+  margin-top: 8px;
+  --color: #f3c56b;
+  font-weight: 700;
+}
+
+.boton-cerrar {
+  margin-top: 10px;
+  font-weight: 700;
+}
